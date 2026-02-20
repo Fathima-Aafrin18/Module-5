@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurant Home</title>
+  <style>
+    /* Simple styling for tiles */
+    .tile {
+      display: inline-block;
+      width: 150px;
+      height: 100px;
+      margin: 20px;
+      background-color: #f2f2f2;
+      text-align: center;
+      line-height: 100px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 2px 2px 5px #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>Restaurant Home</h1>
+
+  <!-- Tiles -->
+  <div class="tile" id="menuTile">Menu</div>
+  <div class="tile" id="specialsTile">Specials</div>
+  <div class="tile" id="mapTile">Map</div>
+
+  <script>
+    // Categories array
+    var categories = [
+      { name: "Lunch", short_name: "L" },
+      { name: "Dinner", short_name: "D" },
+      { name: "Sushi", short_name: "S" },
+      { name: "Appetizers", short_name: "A" },
+      { name: "Dessert", short_name: "DS" }
+    ];
+
+    // Function to get random category short_name
+    function getRandomCategoryShortName() {
+      var randomIndex = Math.floor(Math.random() * categories.length);
+      return categories[randomIndex].short_name;
+    }
+
+    // Simulated $dc.loadMenuItems function
+    var $dc = {};
+    $dc.loadMenuItems = function(shortName) {
+      alert("Loading menu for category: " + shortName);
+      // Here you would normally fetch and display menu items
+    };
+
+    // Set up Specials tile click with random category
+    document.addEventListener("DOMContentLoaded", function(event) {
+      var specialsTile = document.querySelector("#specialsTile");
+      specialsTile.addEventListener("click", function() {
+        var randomCategory = getRandomCategoryShortName();
+        $dc.loadMenuItems(randomCategory);
+      });
+    });
+  </script>
+</body>
+</html>
